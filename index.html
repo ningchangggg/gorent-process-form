@@ -62,8 +62,8 @@ button:disabled{opacity:.5;cursor:default}
 <div class="wrap">
   <header>
     <div class="eyebrow">格瑞租屋官網｜知識文章</div>
-    <h1>三篇流程文章的資料確認</h1>
-    <p>答案會寫進三篇官網文章：〈房仲沒經過同意就刊登你的房子？〉〈看房被放鳥怎麼辦？〉〈聯絡不到房仲業務？〉。文章會公開，請填目前實際做得到的規則。</p>
+    <h1>四篇官網文章的資料確認</h1>
+    <p>答案會寫進四篇官網文章：〈房仲沒經過同意就刊登你的房子？〉〈看房被放鳥怎麼辦？〉〈聯絡不到房仲業務？〉〈格瑞租屋雷嗎？〉。文章會公開，請填目前實際做得到的規則。</p>
   </header>
   <div class="note"><b>填寫方式：</b>答案會自動暫存在這台手機或電腦，可以分次填（請用同一個瀏覽器）。不確定的題目先跳過，或寫「不確定」。每一段最後可以選「不要寫進文章」。全部填完按下方「填好了，送出」，再把產生的答案用 LINE 傳回來。</div>
   <form id="f" novalidate>
@@ -100,7 +100,15 @@ button:disabled{opacity:.5;cursor:default}
 <div class="q"><span class="title">21. 代管房東報修，從通知到師傅到場大概多久？</span><textarea name="s_repair" placeholder="例如：一般報修 3 個工作天內安排；漏水等緊急狀況當天處理"></textarea></div>
 <div class="q"><span class="title">這一段的內容，可以寫進文章嗎？</span><div class="choices"><label><input type="radio" name="s_public" value="都可以寫"> 都可以寫</label><label><input type="radio" name="s_public" value="部分可以寫（請在補充說明寫哪些不要）"> 部分可以寫（請在補充說明寫哪些不要）</label><label><input type="radio" name="s_public" value="都不要寫"> 都不要寫</label></div><input type="text" name="s_public_note" placeholder="補充說明（選填）"></div>
 </section>
-<section class="card"><h2>四、其他 <span class="tag">選填</span></h2>
+<section class="card"><h2>四、總整理文〈格瑞租屋雷嗎？〉 <span class="tag">文章 4</span></h2>
+<p class="why" style="margin:0">搜尋「格瑞租屋 雷」時，前幾名都是 Dcard、Threads、FB 的抱怨。這篇會整理最常見的抱怨，每一類附上官方說明。寫出「之後改善了什麼」，比只寫現行規則更有說服力。</p>
+<div class="q"><span class="title">22. 這些抱怨發生後，公司做了哪些改善？從什麼時候開始？<span class="req">*</span></span><textarea name="h_improve" placeholder="例如：2026 年 3 月起，刊登前一律要有書面委託書；每月業務教育訓練；看房前一天固定提醒"></textarea></div>
+<div class="q"><span class="title">23. 上面的改善內容，可以寫到多細？</span><div class="choices"><label><input type="radio" name="h_improve_public" value="可以照寫，含開始時間"> 可以照寫，含開始時間</label><label><input type="radio" name="h_improve_public" value="只寫現在的做法，不寫時間"> 只寫現在的做法，不寫時間</label><label><input type="radio" name="h_improve_public" value="不要寫"> 不要寫</label></div><input type="text" name="h_improve_public_note" placeholder="補充說明（選填）"></div>
+<div class="q"><span class="title">24. 包租物件的租客押金由格瑞保管，退租後多久退還？怎麼扣款？<span class="req">*</span></span><div class="why">代管物件的押金在房東帳戶；包租物件的押金在格瑞，要分開說清楚</div><textarea name="h_deposit" placeholder="例如：點交後 7 個工作天內退還，有損壞會附照片與維修單據說明扣款"></textarea></div>
+<div class="q"><span class="title">25. 房東、租客交給格瑞的個資（身分證影本、合約等）怎麼保管？誰看得到？</span><textarea name="h_privacy" placeholder="例如：紙本鎖櫃保管、電子檔只有承辦與主管能看、合約結束後幾年銷毀"></textarea></div>
+<div class="q"><span class="title">26. 格瑞願意用官方帳號，到 Dcard、Threads 的原文底下回覆嗎？由誰負責？</span><div class="choices"><label><input type="radio" name="h_reply" value="願意，由客服回覆"> 願意，由客服回覆</label><label><input type="radio" name="h_reply" value="願意，由主管或老闆回覆"> 願意，由主管或老闆回覆</label><label><input type="radio" name="h_reply" value="先不要"> 先不要</label></div><input type="text" name="h_reply_note" placeholder="補充說明（選填）"></div>
+</section>
+<section class="card"><h2>五、其他 <span class="tag">選填</span></h2>
 <div class="q"><span class="title">還有什麼希望文章寫到，或不要寫的？</span><textarea name="other"></textarea></div></section>
   </form>
 </div>
@@ -119,7 +127,7 @@ function fill(d){if(!d)return;for(const el of form.elements){if(!el.name||!(el.n
 try{fill(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
 let t;function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()));st.textContent='已暫存在這台裝置'}catch(e){st.textContent='這個瀏覽器無法暫存，請一次填完'}}
 form.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(save,600)});form.addEventListener('change',save);form.addEventListener('submit',e=>e.preventDefault());
-function summary(){const lines=['【格瑞三篇流程文章｜資料確認答案】'];for(const sec of form.querySelectorAll('section.card')){lines.push('',sec.querySelector('h2').firstChild.textContent.trim());for(const q of sec.querySelectorAll('.q')){const title=q.querySelector('.title').textContent.replace('*','').trim();const vals=[];for(const el of q.querySelectorAll('input,textarea')){if(el.type==='checkbox'||el.type==='radio'){if(el.checked)vals.push(el.value)}else if(el.value.trim())vals.push(el.value.trim())}lines.push('■ '+title,'→ '+(vals.length?vals.join('；'):'（未填）'))}}return lines.join('\n')}
+function summary(){const lines=['【格瑞四篇官網文章｜資料確認答案】'];for(const sec of form.querySelectorAll('section.card')){lines.push('',sec.querySelector('h2').firstChild.textContent.trim());for(const q of sec.querySelectorAll('.q')){const title=q.querySelector('.title').textContent.replace('*','').trim();const vals=[];for(const el of q.querySelectorAll('input,textarea')){if(el.type==='checkbox'||el.type==='radio'){if(el.checked)vals.push(el.value)}else if(el.value.trim())vals.push(el.value.trim())}lines.push('■ '+title,'→ '+(vals.length?vals.join('；'):'（未填）'))}}return lines.join('\n')}
 const modal=document.getElementById('modal'),out=document.getElementById('out');
 document.getElementById('submit').addEventListener('click',()=>{save();out.value=summary();document.getElementById('line').href='https://line.me/R/msg/text/?'+encodeURIComponent(out.value);modal.hidden=false});
 document.getElementById('close').addEventListener('click',()=>{modal.hidden=true});
