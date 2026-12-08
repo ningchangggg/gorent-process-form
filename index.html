@@ -65,7 +65,7 @@ button:disabled{opacity:.5;cursor:default}
     <h1>四篇官網文章的資料確認</h1>
     <p>答案會寫進四篇官網文章：〈房仲沒經過同意就刊登你的房子？〉〈看房被放鳥怎麼辦？〉〈聯絡不到房仲業務？〉〈格瑞租屋雷嗎？〉。文章會公開，請填目前實際做得到的規則。</p>
   </header>
-  <div class="note"><b>填寫方式：</b>答案會自動暫存在這台手機或電腦，可以分次填（請用同一個瀏覽器）。不確定的題目先跳過，或寫「不確定」。每一段最後可以選「不要寫進文章」。全部填完按下方「填好了，送出」，再把產生的答案用 LINE 傳回來。</div>
+  <div class="note"><b>填寫方式：</b>答案會自動暫存在這台手機或電腦，可以分次填（請用同一個瀏覽器）。不確定的題目先跳過，或寫「不確定」。每一段最後可以選「不要寫進文章」。全部填完按下方「填好了，送出」，答案會直接送到格瑞。</div>
   <form id="f" novalidate>
 <section class="card"><h2>一、房源委託刊登 <span class="tag">文章 1</span></h2>
 <p class="why" style="margin:0">回應網路上「業務假裝代看、沒經過同意就把房子刊上 591、私自降租金」的抱怨。文章會寫格瑞從接案到刊登的實際流程。</p>
@@ -114,11 +114,15 @@ button:disabled{opacity:.5;cursor:default}
 </div>
 <div class="bar"><div class="bar-in"><span class="status" id="status">答案會自動暫存在這台裝置</span><button type="button" id="submit">填好了，送出</button></div></div>
 <div class="modal" id="modal" hidden><div class="sheet">
-<h2>最後一步：把答案傳給我們</h2>
-<p>按「複製答案」後，貼到 LINE 傳給格瑞窗口；或直接按「用 LINE 傳送」。</p>
+<h2 id="mtitle">送出中…</h2>
+<p id="mmsg">正在把答案送給格瑞，請不要關閉頁面。</p>
+<div id="fallback" hidden>
+<p>如果一直沒有成功，請按「複製答案」貼到 LINE 傳給格瑞窗口，或直接按「用 LINE 傳送」。</p>
 <textarea id="out" readonly></textarea>
-<div class="row"><button type="button" id="copy">複製答案</button><a class="btn2" id="line" href="#">用 LINE 傳送</a><button type="button" class="ghost" id="close">回去修改</button></div>
-<p class="status" id="copied"></p></div></div>
+<div class="row"><button type="button" id="copy">複製答案</button><a class="btn2" id="line" href="#">用 LINE 傳送</a></div>
+<p class="status" id="copied"></p></div>
+<div class="row"><button type="button" class="ghost" id="close">回去修改</button><button type="button" class="ghost" id="showfb">改用 LINE 傳送</button></div>
+</div></div>
 <script>
 {
 const form=document.getElementById('f'),st=document.getElementById('status'),KEY='gorent-neg3-draft';
@@ -129,7 +133,11 @@ let t;function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()));st
 form.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(save,600)});form.addEventListener('change',save);form.addEventListener('submit',e=>e.preventDefault());
 function summary(){const lines=['【格瑞四篇官網文章｜資料確認答案】'];for(const sec of form.querySelectorAll('section.card')){lines.push('',sec.querySelector('h2').firstChild.textContent.trim());for(const q of sec.querySelectorAll('.q')){const title=q.querySelector('.title').textContent.replace('*','').trim();const vals=[];for(const el of q.querySelectorAll('input,textarea')){if(el.type==='checkbox'||el.type==='radio'){if(el.checked)vals.push(el.value)}else if(el.value.trim())vals.push(el.value.trim())}lines.push('■ '+title,'→ '+(vals.length?vals.join('；'):'（未填）'))}}return lines.join('\n')}
 const modal=document.getElementById('modal'),out=document.getElementById('out');
-document.getElementById('submit').addEventListener('click',()=>{save();out.value=summary();document.getElementById('line').href='https://line.me/R/msg/text/?'+encodeURIComponent(out.value);modal.hidden=false});
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzESIUYnMU8FXllCmHpAnu_EecK2144UvtFf3J-snFuI32wcNEu5YnqpsRGeUI3GDX3/exec',mt=document.getElementById('mtitle'),mm=document.getElementById('mmsg'),fb=document.getElementById('fallback');
+document.getElementById('showfb').addEventListener('click',()=>{fb.hidden=false});
+document.getElementById('submit').addEventListener('click',async()=>{save();out.value=summary();document.getElementById('line').href='https://line.me/R/msg/text/?'+encodeURIComponent(out.value);fb.hidden=true;mt.textContent='送出中…';mm.textContent='正在把答案送給格瑞，請不要關閉頁面。';modal.hidden=false;
+try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({text:out.value,data:collect()})});mt.textContent='已送出，謝謝！';mm.textContent='答案已經送到格瑞。之後想修改，改完再按一次「填好了，送出」就好，我們會以最新一次為準。';document.getElementById('submit').textContent='已送出（可再修改）'}
+catch(e){mt.textContent='送出失敗';mm.textContent='網路好像不穩，請稍後再按一次送出，或改用 LINE 傳送。';fb.hidden=false}});
 document.getElementById('close').addEventListener('click',()=>{modal.hidden=true});
 document.getElementById('copy').addEventListener('click',async()=>{const c=document.getElementById('copied');try{await navigator.clipboard.writeText(out.value);c.textContent='已複製，請貼到 LINE 傳送'}catch(e){out.select();c.textContent='請長按文字框，全選後複製'}});
 }
