@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>格瑞流程資料確認</title>
+<meta name="claude:search" content="給業主填寫的問卷，確認三篇官網文章要寫的實際流程：房源委託刊登、看房預約與補救、客服與客訴處理。單欄卡片式表單，答案自動儲存，可分次填寫。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* Layout: single readable column, one card per topic group, sticky save bar at the bottom */
+:root{
+  --bg:#f7f5f4; --surface:#ffffff; --ink:#2a2423; --muted:#76696a; --line:#e6dfdd;
+  --brand:#6b1f17; --brand-soft:#f4e9e7; --ok:#2f7d4f; --warn:#a2601a;
+  --font-display:"Noto Serif TC","Songti TC",serif;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1918; --surface:#262120; --ink:#efe8e6; --muted:#b0a3a1; --line:#3b3331;
+  --brand:#e59a8c; --brand-soft:#3a2724; --ok:#7fcf9c; --warn:#e7b26a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1918; --surface:#262120; --ink:#efe8e6; --muted:#b0a3a1; --line:#3b3331;
+  --brand:#e59a8c; --brand-soft:#3a2724; --ok:#7fcf9c; --warn:#e7b26a; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding-block:32px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--font-display);font-size:1.9rem;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;color:var(--brand);font-weight:700;margin-bottom:6px}
+.note{background:var(--brand-soft);border-radius:10px;padding:14px 16px;font-size:.92rem}
+.note b{color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:22px}
+section.card h2{font-family:var(--font-display);font-size:1.25rem;margin:0;display:flex;gap:10px;align-items:baseline}
+section.card h2 .tag{font-family:var(--font-body);font-size:.75rem;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.q{display:flex;flex-direction:column;gap:8px}
+.q label.title{font-weight:700}
+.q .title{font-weight:700}.q .why{font-size:.85rem;color:var(--muted);margin-top:-4px}
+.req{color:var(--brand);font-weight:700;margin-left:4px}
+input[type=text],textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--bg)}
+.choices label:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:500}
+.choices input{accent-color:var(--brand)}
+.choices input:focus-visible{outline:2px solid var(--brand)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.status{font-size:.9rem;color:var(--muted)}
+.status.ok{color:var(--ok)} .status.warn{color:var(--warn)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 22px;background:var(--brand);color:var(--surface);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.done{border:1px solid var(--ok);color:var(--ok);border-radius:10px;padding:12px 16px;font-weight:500}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:9}.modal[hidden]{display:none}
+.sheet{background:var(--surface);border-radius:16px;max-width:720px;width:100%;padding:20px;display:flex;flex-direction:column;gap:10px;max-height:90vh}
+.sheet h2{font-family:var(--font-display);margin:0;font-size:1.3rem}.sheet p{margin:0;color:var(--muted)}
+#out{min-height:220px;flex:1}.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn2{font-weight:700;border-radius:10px;padding:10px 22px;background:#06c755;color:#fff;text-decoration:none}.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">格瑞租屋官網｜知識文章</div>
+    <h1>三篇流程文章的資料確認</h1>
+    <p>答案會寫進三篇官網文章：〈房仲沒經過同意就刊登你的房子？〉〈看房被放鳥怎麼辦？〉〈聯絡不到房仲業務？〉。文章會公開，請填目前實際做得到的規則。</p>
+  </header>
+  <div class="note"><b>填寫方式：</b>答案會自動暫存在這台手機或電腦，可以分次填（請用同一個瀏覽器）。不確定的題目先跳過，或寫「不確定」。每一段最後可以選「不要寫進文章」。全部填完按下方「填好了，送出」，再把產生的答案用 LINE 傳回來。</div>
+  <form id="f" novalidate>
+<section class="card"><h2>一、房源委託刊登 <span class="tag">文章 1</span></h2>
+<p class="why" style="margin:0">回應網路上「業務假裝代看、沒經過同意就把房子刊上 591、私自降租金」的抱怨。文章會寫格瑞從接案到刊登的實際流程。</p>
+<div class="q"><span class="title">1. 房子刊登之前，一定要先和房東簽委託書嗎？<span class="req">*</span></span><div class="choices"><label><input type="radio" name="c_contract" value="一定要先簽書面委託書"> 一定要先簽書面委託書</label><label><input type="radio" name="c_contract" value="LINE 或口頭同意也可以先刊登"> LINE 或口頭同意也可以先刊登</label><label><input type="radio" name="c_contract" value="看情況"> 看情況</label></div><input type="text" name="c_contract_note" placeholder="補充說明（選填）"></div>
+<div class="q"><span class="title">2. 委託書是哪一種？期限多久？</span><textarea name="c_contract_type" placeholder="例如：一般委託／專任委託，期限 3 個月，房東可隨時終止"></textarea></div>
+<div class="q"><span class="title">3. 業務第一次到物件拍照、看屋，房東需要做什麼？<span class="req">*</span></span><div class="why">有負評說業務「假裝有客人要看房」進屋拍照，這題想寫清楚格瑞的規則</div><div class="choices"><label><input type="checkbox" name="c_photo" value="房東要在場"> 房東要在場</label><label><input type="checkbox" name="c_photo" value="房東同意並交付鑰匙或密碼才能進屋"> 房東同意並交付鑰匙或密碼才能進屋</label><label><input type="checkbox" name="c_photo" value="照片刊登前會先給房東看"> 照片刊登前會先給房東看</label></div><input type="text" name="c_photo_other" placeholder="其他（選填）"></div>
+<div class="q"><span class="title">4. 刊登的租金由誰決定？之後要調降租金，怎麼確認房東同意？<span class="req">*</span></span><textarea name="c_price" placeholder="例如：租金由房東決定；要調降時業務會先用 LINE 詢問，房東書面回覆同意才會改"></textarea></div>
+<div class="q"><span class="title">5. 會刊登在哪些平台？</span><div class="choices"><label><input type="checkbox" name="c_platform" value="591"> 591</label><label><input type="checkbox" name="c_platform" value="格瑞官網"> 格瑞官網</label><label><input type="checkbox" name="c_platform" value="Renco"> Renco</label><label><input type="checkbox" name="c_platform" value="Facebook"> Facebook</label><label><input type="checkbox" name="c_platform" value="Instagram"> Instagram</label><label><input type="checkbox" name="c_platform" value="LINE 官方帳號"> LINE 官方帳號</label></div><input type="text" name="c_platform_other" placeholder="其他（選填）"></div>
+<div class="q"><span class="title">6. 房東可以指定或拒絕刊登在某些平台嗎？</span><div class="choices"><label><input type="radio" name="c_platform_choice" value="可以"> 可以</label><label><input type="radio" name="c_platform_choice" value="不行"> 不行</label><label><input type="radio" name="c_platform_choice" value="看委託方案"> 看委託方案</label></div><input type="text" name="c_platform_choice_note" placeholder="補充說明（選填）"></div>
+<div class="q"><span class="title">7. 房東要求下架或終止委託，多久內會從所有平台下架？<span class="req">*</span></span><textarea name="c_takedown" placeholder="例如：通知後 1 個工作天內"></textarea></div>
+<div class="q"><span class="title">8. 如果房東發現房子沒經過同意就被刊登，要聯絡誰？格瑞會怎麼處理？多久內回覆？<span class="req">*</span></span><textarea name="c_complaint" placeholder=""></textarea></div>
+<div class="q"><span class="title">9. 公司對業務接案、刊登有哪些規範？違反時怎麼處理？</span><div class="why">內部參考用，下一題決定能不能寫</div><textarea name="c_rule" placeholder="例如：沒有委託書不能上架；違規業務會被調查、停權"></textarea></div>
+<div class="q"><span class="title">這一段的內容，可以寫進文章嗎？</span><div class="choices"><label><input type="radio" name="c_public" value="都可以寫"> 都可以寫</label><label><input type="radio" name="c_public" value="部分可以寫（請在補充說明寫哪些不要）"> 部分可以寫（請在補充說明寫哪些不要）</label><label><input type="radio" name="c_public" value="都不要寫"> 都不要寫</label></div><input type="text" name="c_public_note" placeholder="補充說明（選填）"></div>
+</section>
+<section class="card"><h2>二、看房預約與被放鳥的補救 <span class="tag">文章 2</span></h2>
+<p class="why" style="margin:0">A5〈預約看房〉已經寫了：用 LINE 確認時間地點、看房前一天或當天提醒、專員臨時有狀況用 LINE 或簡訊通知。這篇要再補「萬一還是被放鳥」的細節。</p>
+<div class="q"><span class="title">10. 一位業務同一時段最多排幾組看房？兩組之間會預留多少時間？</span><div class="why">用來說明格瑞怎麼避免業務排太滿而遲到</div><textarea name="v_schedule" placeholder="例如：同一時段只排 1 組，中間至少留 30 分鐘"></textarea></div>
+<div class="q"><span class="title">11. 租客到現場沒看到人，應該打哪支電話或傳哪裡？多久內會有人回應？<span class="req">*</span></span><textarea name="v_contact" placeholder="例如：打 02-2363-1233 或傳 LINE @GORENT，10 分鐘內回覆"></textarea></div>
+<div class="q"><span class="title">12. 確定是格瑞這邊放鳥，會怎麼補救？<span class="req">*</span></span><div class="choices"><label><input type="checkbox" name="v_remedy" value="優先安排改約時間"> 優先安排改約時間</label><label><input type="checkbox" name="v_remedy" value="由主管或其他專員帶看"> 由主管或其他專員帶看</label><label><input type="checkbox" name="v_remedy" value="致歉"> 致歉</label><label><input type="checkbox" name="v_remedy" value="提供補償（請在其他欄寫內容）"> 提供補償（請在其他欄寫內容）</label></div><input type="text" name="v_remedy_other" placeholder="其他（選填）"></div>
+<div class="q"><span class="title">13. 業務放鳥，公司內部會怎麼處理？</span><div class="why">內部參考用，下一題決定能不能寫</div><textarea name="v_internal" placeholder="例如：列入紀錄、主管約談"></textarea></div>
+<div class="q"><span class="title">14. 租客要取消或改期，需要提前多久通知？租客自己沒到會有影響嗎？</span><textarea name="v_tenant_cancel" placeholder="例如：請至少提前 2 小時傳 LINE 告知；沒有罰則"></textarea></div>
+<div class="q"><span class="title">這一段的內容，可以寫進文章嗎？</span><div class="choices"><label><input type="radio" name="v_public" value="都可以寫"> 都可以寫</label><label><input type="radio" name="v_public" value="部分可以寫（請在補充說明寫哪些不要）"> 部分可以寫（請在補充說明寫哪些不要）</label><label><input type="radio" name="v_public" value="都不要寫"> 都不要寫</label></div><input type="text" name="v_public_note" placeholder="補充說明（選填）"></div>
+</section>
+<section class="card"><h2>三、客服窗口與客訴處理 <span class="tag">文章 3</span></h2>
+<p class="why" style="margin:0">回應「房仲搞消失、聯絡不到業務」的抱怨。文章會寫清楚該找誰、多久回覆、客訴怎麼處理。</p>
+<div class="q"><span class="title">15. 官方客服窗口有哪些？<span class="req">*</span></span><div class="choices"><label><input type="checkbox" name="s_channel" value="LINE @GORENT"> LINE @GORENT</label><label><input type="checkbox" name="s_channel" value="電話 02-2363-1233"> 電話 02-2363-1233</label><label><input type="checkbox" name="s_channel" value="Email"> Email</label><label><input type="checkbox" name="s_channel" value="官網表單"> 官網表單</label></div><input type="text" name="s_channel_other" placeholder="其他（選填）"></div>
+<div class="q"><span class="title">16. 客服的服務時間？</span><div class="why">官網目前沒有寫營業時間，如果不想公開可以寫「不寫」</div><textarea name="s_hours" placeholder="例如：每天 10:00–20:00；LINE 24 小時可留言，隔天回覆"></textarea></div>
+<div class="q"><span class="title">17. LINE 或電話留言，多久內會回覆？<span class="req">*</span></span><textarea name="s_reply" placeholder="例如：服務時間內 2 小時內回覆"></textarea></div>
+<div class="q"><span class="title">18. 負責的業務請假或離職，案子由誰接手？房東、租客會收到通知嗎？<span class="req">*</span></span><textarea name="s_handover" placeholder="例如：由同組主管接手，會用 LINE 通知新的負責人"></textarea></div>
+<div class="q"><span class="title">19. 房東或租客可以要求更換業務嗎？</span><div class="choices"><label><input type="radio" name="s_change" value="可以，直接跟客服說"> 可以，直接跟客服說</label><label><input type="radio" name="s_change" value="可以，需說明原因"> 可以，需說明原因</label><label><input type="radio" name="s_change" value="不行"> 不行</label></div><input type="text" name="s_change_note" placeholder="補充說明（選填）"></div>
+<div class="q"><span class="title">20. 客訴的處理流程是什麼？由誰處理、多久回覆、結果怎麼通知？<span class="req">*</span></span><textarea name="s_flow" placeholder="例如：客服登記 → 主管 1 個工作天內聯絡 → 3 個工作天內回覆處理結果"></textarea></div>
+<div class="q"><span class="title">21. 代管房東報修，從通知到師傅到場大概多久？</span><textarea name="s_repair" placeholder="例如：一般報修 3 個工作天內安排；漏水等緊急狀況當天處理"></textarea></div>
+<div class="q"><span class="title">這一段的內容，可以寫進文章嗎？</span><div class="choices"><label><input type="radio" name="s_public" value="都可以寫"> 都可以寫</label><label><input type="radio" name="s_public" value="部分可以寫（請在補充說明寫哪些不要）"> 部分可以寫（請在補充說明寫哪些不要）</label><label><input type="radio" name="s_public" value="都不要寫"> 都不要寫</label></div><input type="text" name="s_public_note" placeholder="補充說明（選填）"></div>
+</section>
+<section class="card"><h2>四、其他 <span class="tag">選填</span></h2>
+<div class="q"><span class="title">還有什麼希望文章寫到，或不要寫的？</span><textarea name="other"></textarea></div></section>
+  </form>
+</div>
+<div class="bar"><div class="bar-in"><span class="status" id="status">答案會自動暫存在這台裝置</span><button type="button" id="submit">填好了，送出</button></div></div>
+<div class="modal" id="modal" hidden><div class="sheet">
+<h2>最後一步：把答案傳給我們</h2>
+<p>按「複製答案」後，貼到 LINE 傳給格瑞窗口；或直接按「用 LINE 傳送」。</p>
+<textarea id="out" readonly></textarea>
+<div class="row"><button type="button" id="copy">複製答案</button><a class="btn2" id="line" href="#">用 LINE 傳送</a><button type="button" class="ghost" id="close">回去修改</button></div>
+<p class="status" id="copied"></p></div></div>
+<script>
+{
+const form=document.getElementById('f'),st=document.getElementById('status'),KEY='gorent-neg3-draft';
+function collect(){const d={};for(const el of form.elements){if(!el.name)continue;if(el.type==='checkbox'){(d[el.name]||=[]);if(el.checked)d[el.name].push(el.value)}else if(el.type==='radio'){if(el.checked)d[el.name]=el.value;else if(!(el.name in d))d[el.name]=''}else d[el.name]=el.value.trim()}return d}
+function fill(d){if(!d)return;for(const el of form.elements){if(!el.name||!(el.name in d))continue;const v=d[el.name];if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);else if(el.type==='radio')el.checked=v===el.value;else if(typeof v==='string')el.value=v}}
+try{fill(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+let t;function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()));st.textContent='已暫存在這台裝置'}catch(e){st.textContent='這個瀏覽器無法暫存，請一次填完'}}
+form.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(save,600)});form.addEventListener('change',save);form.addEventListener('submit',e=>e.preventDefault());
+function summary(){const lines=['【格瑞三篇流程文章｜資料確認答案】'];for(const sec of form.querySelectorAll('section.card')){lines.push('',sec.querySelector('h2').firstChild.textContent.trim());for(const q of sec.querySelectorAll('.q')){const title=q.querySelector('.title').textContent.replace('*','').trim();const vals=[];for(const el of q.querySelectorAll('input,textarea')){if(el.type==='checkbox'||el.type==='radio'){if(el.checked)vals.push(el.value)}else if(el.value.trim())vals.push(el.value.trim())}lines.push('■ '+title,'→ '+(vals.length?vals.join('；'):'（未填）'))}}return lines.join('\n')}
+const modal=document.getElementById('modal'),out=document.getElementById('out');
+document.getElementById('submit').addEventListener('click',()=>{save();out.value=summary();document.getElementById('line').href='https://line.me/R/msg/text/?'+encodeURIComponent(out.value);modal.hidden=false});
+document.getElementById('close').addEventListener('click',()=>{modal.hidden=true});
+document.getElementById('copy').addEventListener('click',async()=>{const c=document.getElementById('copied');try{await navigator.clipboard.writeText(out.value);c.textContent='已複製，請貼到 LINE 傳送'}catch(e){out.select();c.textContent='請長按文字框，全選後複製'}});
+}
+</script>
